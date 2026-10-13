@@ -5,6 +5,7 @@ Esta Wiki convierte la consigna del Campus Virtual en un plan verificable de des
 ## Información general
 
 - **Curso:** Computación móvil, Pontificia Universidad Javeriana.
+- **Integrantes:** Sebastián Peralta Neme y Samuel Giraldo.
 - **Fecha límite:** viernes 16 de octubre de 2026 a las 11:59 p. m.
 - **Modalidad:** individual o en grupo de dos estudiantes.
 - **Envíos:** se permiten varios, pero el Campus conserva únicamente el último.

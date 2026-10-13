@@ -1,24 +1,37 @@
 # Plan de implementación detallado
 
-El orden de trabajo reduce dependencias entre tareas: primero se crea una base compilable, luego se termina el flujo multimedia y después se construye el mapa por capas. Cada fase termina con una evidencia concreta para evitar descubrir fallas durante la grabación del video.
+Este plan corresponde al equipo conformado por **Sebastián Peralta Neme** y **Samuel Giraldo**. El trabajo se divide en dos frentes equivalentes: Sebastián lidera multimedia y Samuel lidera mapas y localización. Las decisiones de arquitectura, la integración, las pruebas y la entrega son responsabilidad conjunta. Cada fase tiene un responsable principal y un revisor para que ambos conozcan el proyecto completo.
 
 ## 0. Preparar la matriz de control
 
 Antes de programar, crear un tablero con una fila por criterio de la rúbrica y estas columnas:
 
-| Criterio | Implementación | Prueba manual | Evidencia para el video | Estado |
+| Criterio | Responsable | Revisor | Evidencia para el video | Estado |
 |---|---|---|---|---|
-| Cámara 25 % | Foto y video con permiso | Capturar ambos en dispositivo | Resultado visible en la app | Pendiente |
-| Galería 25 % | Photo Picker para foto y video | Elegir ambos tipos | Resultado visible en la app | Pendiente |
-| Ubicación 10 % | Fused Location Provider + marcador | Cambiar ubicación | Marcador actual | Pendiente |
-| Luz 10 % | `Sensor.TYPE_LIGHT` + estilos JSON | Cubrir/iluminar sensor | Cambio claro/oscuro | Pendiente |
-| Ruta 10 % | Lista de `LatLng` + `Polyline` | Simular recorrido | Línea creciendo | Pendiente |
-| Geocoding 10 % | Texto a coordenadas | Buscar “Universidad Javeriana” | Pin y cámara centrada | Pendiente |
-| Geocoding reverso 10 % | `LongClick` a dirección | Pulsación prolongada | Pin con dirección | Pendiente |
+| Cámara 25 % | Sebastián | Samuel | Foto y video capturados y mostrados | Pendiente |
+| Galería 25 % | Sebastián | Samuel | Foto y video seleccionados y mostrados | Pendiente |
+| Ubicación 10 % | Samuel | Sebastián | Marcador en la ubicación actual | Pendiente |
+| Luz 10 % | Samuel | Sebastián | Cambio comprobable de estilo | Pendiente |
+| Ruta 10 % | Samuel | Sebastián | `Polyline` creciendo con el recorrido | Pendiente |
+| Geocoding 10 % | Samuel | Sebastián | Pin de búsqueda y cámara centrada | Pendiente |
+| Geocoding reverso 10 % | Samuel | Sebastián | Pin creado con dirección como título | Pendiente |
 
 **Salida de la fase:** alcance congelado y criterios de aceptación visibles.
 
+### Organización del equipo
+
+| Frente | Responsable principal | Responsabilidades | Revisión cruzada |
+|---|---|---|---|
+| Base e integración | Ambos | Arquitectura, Navigation 3, temas, `strings.xml`, dependencias y unión de ramas | Revisión conjunta |
+| Multimedia | Sebastián | Permiso de cámara, foto, video, Photo Picker y visualización | Samuel ejecuta las seis pruebas multimedia |
+| Mapas y localización | Samuel | Ubicación, mapa, sensor, `Polyline` y ambos tipos de geocodificación | Sebastián ejecuta las pruebas de mapa |
+| Calidad y entrega | Ambos | Prueba integral, APK, código comprimido, video y entrega | Lista final firmada por ambos |
+
+La persona responsable implementa y documenta la fase. La persona revisora lee el código, ejecuta los criterios de aceptación y registra los defectos antes de integrar. Ninguna funcionalidad se marca como terminada únicamente con la validación de quien la desarrolló.
+
 ## 1. Crear una base que compile
+
+**Responsables:** Sebastián y Samuel. Sebastián configura el proyecto y Navigation 3; Samuel configura Maps, localización y los recursos iniciales. Ambos verifican que la rama base compile antes de separarse por frentes.
 
 ### 1.1 Proyecto y dependencias
 
@@ -69,6 +82,8 @@ app/src/main/java/.../
 
 ## 2. Implementar Navigation 3 y la pantalla principal
 
+**Responsable:** Sebastián. **Revisor:** Samuel.
+
 1. Definir rutas estables para `Home`, `Media` y `Map`.
 2. Crear un `rememberNavBackStack` en el composable raíz.
 3. Renderizar cada destino con `NavDisplay` y entradas separadas.
@@ -78,6 +93,8 @@ app/src/main/java/.../
 **Criterio de aceptación:** una sola `Activity`, navegación funcional y ninguna declaración composable dentro de `MainActivity.kt`.
 
 ## 3. Construir la pantalla multimedia
+
+**Responsable:** Sebastián. **Revisor:** Samuel. Samuel debe probar cada ruta de captura y selección en el dispositivo destinado a la demostración.
 
 ### 3.1 Estado
 
@@ -139,6 +156,8 @@ Photo Picker evita pedir un permiso general de almacenamiento en dispositivos co
 
 ## 4. Obtener la ubicación como flujo de datos
 
+**Responsable:** Samuel. **Revisor:** Sebastián.
+
 ### 4.1 Permisos
 
 1. Declarar `ACCESS_COARSE_LOCATION` y `ACCESS_FINE_LOCATION`.
@@ -162,6 +181,8 @@ El `MapViewModel` transforma cada `Location` en `LatLng`. La pantalla solo obser
 
 ## 5. Mostrar Google Maps y la posición actual
 
+**Responsable:** Samuel. **Revisor:** Sebastián.
+
 1. Crear `CameraPositionState` con `rememberCameraPositionState`.
 2. Renderizar `GoogleMap` con controles y propiedades definidos explícitamente.
 3. Cuando llega la primera posición válida:
@@ -175,6 +196,8 @@ El `MapViewModel` transforma cada `Location` en `LatLng`. La pantalla solo obser
 
 ## 6. Dibujar la ruta con `Polyline`
 
+**Responsable:** Samuel. **Revisor:** Sebastián.
+
 1. Mantener `routePoints: List<LatLng>` en `MapViewModel`.
 2. Añadir un punto por actualización válida de ubicación.
 3. Ignorar puntos duplicados y saltos claramente anómalos.
@@ -187,6 +210,8 @@ Para probar en emulador, cargar una ruta GPX o enviar varias ubicaciones; en dis
 **Criterio de aceptación:** la línea aumenta mientras cambia la ubicación y no desaparece al recomponer la pantalla. Cubre el 10 % de recorrido.
 
 ## 7. Reaccionar al sensor de luminosidad
+
+**Responsable:** Samuel. **Revisor:** Sebastián. La prueba debe realizarse en un dispositivo que tenga sensor de luminosidad.
 
 Seguir el patrón mostrado en la sesión de mapas:
 
@@ -203,6 +228,8 @@ El sensor no requiere permiso. El tema visual general de la aplicación y el est
 **Criterio de aceptación:** al cubrir e iluminar el sensor, el mapa cambia entre dos estilos distinguibles sin recrear la actividad. Cubre el 10 % de luminosidad.
 
 ## 8. Implementar geocodificación de texto
+
+**Responsable:** Samuel. **Revisor:** Sebastián.
 
 La implementación debe seguir la secuencia de la clase: `Geocoder` → función suspendida → `ViewModel` → estado de UI.
 
@@ -231,6 +258,8 @@ Envolver las variantes con callback usando `suspendCancellableCoroutine`. Para v
 
 ## 9. Implementar geocodificación inversa con LongClick
 
+**Responsable:** Samuel. **Revisor:** Sebastián.
+
 1. Definir `onMapLongClick` en `GoogleMap`.
 2. Enviar el `LatLng` pulsado al `MapViewModel`.
 3. Ejecutar `awaitGetFromLocation(lat, lng)` fuera del hilo principal.
@@ -242,6 +271,8 @@ Envolver las variantes con callback usando `suspendCancellableCoroutine`. Para v
 **Criterio de aceptación:** una pulsación prolongada crea el marcador exactamente en el punto y su ventana de información muestra la dirección. Cubre el último 10 %.
 
 ## 10. Integrar Ktor y revisar requisitos transversales
+
+**Responsables:** Sebastián y Samuel. Sebastián verifica Navigation 3, Ktor, temas y textos; Samuel verifica ciclo de vida, liberación de recursos y estados del mapa.
 
 La rúbrica exige Ktor 3.5.2 o superior aunque no define una operación de red concreta. Para dejar el requisito verificable:
 
@@ -259,6 +290,8 @@ Revisar además:
 - orientación y navegación sin pérdida inesperada del estado principal.
 
 ## 11. Prueba integral por escenarios
+
+La prueba se realiza en pareja. Primero cada integrante valida el frente del otro y luego ambos ejecutan el recorrido completo en el mismo APK.
 
 Ejecutar la siguiente matriz en un dispositivo con Google Play Services:
 
@@ -282,44 +315,52 @@ Después de corregir un error, repetir el escenario afectado y una pasada breve 
 
 ### Martes 13 de octubre
 
-- Base del proyecto, versiones, temas y `strings.xml`.
-- Navigation 3 y pantalla Inicio.
-- Configuración de Maps SDK y mapa mínimo cargando.
-- Permisos y estructura de paquetes.
+| Sebastián | Samuel | Trabajo conjunto |
+|---|---|---|
+| Crear el proyecto, configurar Navigation 3 y construir Inicio | Configurar Maps SDK, Play Services Location y mapa mínimo | Acordar estructura, temas, `strings.xml`, estados compartidos y convenciones de Git |
+| Preparar rutas y componentes comunes | Preparar permisos y repositorio de ubicación | Ejecutar la primera compilación y etiquetar la base estable |
 
 ### Miércoles 14 de octubre
 
-- Flujo completo de foto y video desde cámara.
-- Photo Picker para foto y video.
-- Visor fijo para ambos tipos.
-- Pruebas de cancelación y permiso rechazado.
+| Sebastián | Samuel | Revisión cruzada |
+|---|---|---|
+| Implementar foto y video desde cámara | Implementar ubicación actual y marcador | Samuel prueba permiso, captura y cancelación de cámara |
+| Implementar Photo Picker y visor fijo | Implementar acumulación de puntos y `Polyline` | Sebastián prueba permiso, marcador y recorrido |
+| Corregir estados multimedia | Corregir ciclo de vida de actualizaciones | Integrar ambos frentes sobre la base estable |
 
 ### Jueves 15 de octubre
 
-- Ubicación actual y marcador.
-- Lista de puntos y `Polyline`.
-- Sensor de luz y estilos del mapa.
-- Geocodificación y geocodificación inversa.
+| Sebastián | Samuel | Trabajo conjunto |
+|---|---|---|
+| Completar pruebas multimedia y mejorar mensajes de error | Implementar sensor de luz y estilos del mapa | Revisar que temas, textos y navegación cumplan la rúbrica |
+| Revisar el código de ubicación y mapas | Implementar geocodificación y geocodificación inversa | Resolver conflictos, compilar y ejecutar el flujo completo |
+| Preparar evidencias del 50 % multimedia | Preparar evidencias del 50 % de mapas | Actualizar la matriz de control |
 
 ### Viernes 16 de octubre
 
-- Prueba integral en dispositivo y corrección de fallos.
-- Generar APK e instalarlo desde cero.
-- Comprimir el código fuente.
-- Grabar un video de máximo seis minutos siguiendo [[Entregables y verificación]].
-- Verificar el enlace de YouTube y realizar la entrega con margen antes de las 11:59 p. m.
+1. **Samuel prueba el frente multimedia** y **Sebastián prueba el frente de mapas**.
+2. Ambos ejecutan la prueba integral y priorizan únicamente defectos que afecten la rúbrica.
+3. Sebastián genera el APK y prepara el archivo comprimido; Samuel verifica que ambos correspondan al último commit.
+4. Samuel coordina el guion y el orden de la demostración; Sebastián verifica que se expliquen paquetes, composables, cámara y `Geocoder`.
+5. Ambos participan en el video y deben poder explicar el frente que revisaron, además de su implementación principal.
+6. Ambos verifican duración, funcionamiento del enlace y archivos finales antes de la entrega.
+7. La entrega se realiza con margen antes de las 11:59 p. m.
 
 ## 13. Hitos de Git sugeridos
 
-1. `chore: configure compose navigation maps and ktor`
-2. `feat: add home navigation and app themes`
-3. `feat: capture and select photos and videos`
-4. `feat: show current location on google map`
-5. `feat: draw traveled route as polyline`
-6. `feat: switch map style with light sensor`
-7. `feat: add forward and reverse geocoding`
-8. `fix: handle permissions cancellations and empty results`
-9. `docs: prepare delivery evidence and demo script`
+Trabajar con dos ramas principales de función: `feature/multimedia-sebastian` y `feature/mapas-samuel`. Las ramas deben mantenerse cortas y actualizarse desde la base antes de integrarse.
+
+1. Ambos: `chore: configure compose navigation maps and ktor`
+2. Sebastián: `feat: add home navigation and app themes`
+3. Sebastián: `feat: capture and select photos and videos`
+4. Samuel: `feat: show current location on google map`
+5. Samuel: `feat: draw traveled route as polyline`
+6. Samuel: `feat: switch map style with light sensor`
+7. Samuel: `feat: add forward and reverse geocoding`
+8. Ambos: `fix: handle permissions cancellations and empty results`
+9. Ambos: `docs: prepare delivery evidence and demo script`
+
+Antes de integrar un cambio, el otro integrante debe revisar el diff, compilar la aplicación y ejecutar al menos el criterio de aceptación afectado.
 
 ## Definición de terminado
 
@@ -331,3 +372,4 @@ El taller está terminado cuando:
 - el video demuestra funciones y código en seis minutos o menos;
 - el ZIP/RAR, el APK y el enlace de YouTube están listos para cargar;
 - una última revisión confirma Navigation 3, Ktor, Single Activity, `strings.xml` y temas claro/oscuro.
+- Sebastián y Samuel revisaron el frente del otro y pueden explicar la arquitectura completa durante el video.
