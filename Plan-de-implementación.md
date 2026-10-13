@@ -8,8 +8,8 @@ Antes de programar, crear un tablero con una fila por criterio de la rúbrica y 
 
 | Criterio | Responsable | Revisor | Evidencia para el video | Estado |
 |---|---|---|---|---|
-| Cámara 25 % | Sebastián | Samuel | Foto y video capturados y mostrados | Pendiente |
-| Galería 25 % | Sebastián | Samuel | Foto y video seleccionados y mostrados | Pendiente |
+| Cámara 25 % | Sebastián | Samuel | Foto y video capturados y mostrados | Implementado; falta validación en dispositivo |
+| Galería 25 % | Sebastián | Samuel | Foto y video seleccionados y mostrados | Implementado; falta validación en dispositivo |
 | Ubicación 10 % | Samuel | Sebastián | Marcador en la ubicación actual | Pendiente |
 | Luz 10 % | Samuel | Sebastián | Cambio comprobable de estilo | Pendiente |
 | Ruta 10 % | Samuel | Sebastián | `Polyline` creciendo con el recorrido | Pendiente |
@@ -17,6 +17,16 @@ Antes de programar, crear un tablero con una fila por criterio de la rúbrica y 
 | Geocoding reverso 10 % | Samuel | Sebastián | Pin creado con dirección como título | Pendiente |
 
 **Salida de la fase:** alcance congelado y criterios de aceptación visibles.
+
+### Corte de avance: 13 de octubre de 2026
+
+- La rama `feature/multimedia-sebastian` contiene la base Android, Navigation 3, Inicio, temas y el frente multimedia.
+- Foto y video usan Activity Result, permiso de cámara y una URI de `FileProvider`.
+- La galería usa Photo Picker con filtros separados para imagen y video.
+- El selector se implementa como Switch Foto/Video y la vista previa conserva dimensiones fijas.
+- Navigation 3 está en `1.1.7` y Ktor en `3.5.2`; existe un `HttpClientProvider` centralizado.
+- La compilación y Android Lint pasan. Samuel debe ejecutar las pruebas manuales multimedia antes de integrar.
+- La pantalla de mapas continúa como destino provisional hasta integrar `feature/mapas-samuel`.
 
 ### Organización del equipo
 
@@ -366,9 +376,9 @@ Después de corregir un error, repetir el escenario afectado y una pasada breve 
 
 Trabajar con dos ramas principales de función: `feature/multimedia-sebastian` y `feature/mapas-samuel`. Las ramas deben mantenerse cortas y actualizarse desde la base antes de integrarse.
 
-1. Ambos: `chore: configure compose navigation maps and ktor`
-2. Sebastián: `feat: add home navigation and app themes`
-3. Sebastián: `feat: capture and select photos and videos`
+1. Ambos: `chore: configure Android Compose project`
+2. Sebastián: `feat: add single-activity navigation shell`
+3. Sebastián: `feat: implement camera and gallery multimedia flow`
 4. Samuel: `feat: show current location on google map`
 5. Samuel: `feat: draw traveled route as polyline`
 6. Samuel: `feat: switch map style with light sensor`

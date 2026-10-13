@@ -6,7 +6,10 @@ Estas versiones satisfacen la rúbrica y permiten un proyecto reproducible:
 
 | Componente | Versión recomendada |
 |---|---:|
-| compileSdk | 36 o superior |
+| Android Gradle Plugin | 9.1.1 |
+| Gradle | 9.3.1 |
+| Kotlin | 2.4.10 |
+| compileSdk / targetSdk | 37 |
 | minSdk | 23 o superior |
 | Navigation 3 | 1.1.7 |
 | Ktor | 3.5.2 |
@@ -25,8 +28,8 @@ mapsCompose = "8.4.0"
 playServicesLocation = "21.4.0"
 
 [libraries]
-navigation3-runtime = { module = "androidx.navigation3:navigation3-runtime", version.ref = "navigation3" }
-navigation3-ui = { module = "androidx.navigation3:navigation3-ui", version.ref = "navigation3" }
+androidx-navigation3-runtime = { module = "androidx.navigation3:navigation3-runtime", version.ref = "navigation3" }
+androidx-navigation3-ui = { module = "androidx.navigation3:navigation3-ui", version.ref = "navigation3" }
 ktor-client-core = { module = "io.ktor:ktor-client-core", version.ref = "ktor" }
 ktor-client-android = { module = "io.ktor:ktor-client-android", version.ref = "ktor" }
 maps-compose = { module = "com.google.maps.android:maps-compose", version.ref = "mapsCompose" }
@@ -49,6 +52,14 @@ Consideraciones:
 - El Photo Picker permite seleccionar fotos y videos sin pedir acceso general a la biblioteca en Android moderno.
 - Geocoder no requiere un permiso propio. La ubicación actual sí requiere permiso de localización.
 - Deben contemplarse estados de permiso concedido, rechazado y rechazado permanentemente.
+
+## Estado verificado en el repositorio
+
+- `MainActivity.kt` no declara funciones `@Composable`.
+- Los textos visibles actuales viven en `res/values/strings.xml`.
+- Los temas claro y oscuro están definidos.
+- Ktor se centraliza en `network/HttpClientProvider.kt` para que el requisito sea visible aunque el taller no defina una llamada de red concreta.
+- Los comandos `:app:assembleDebug` y `:app:lintDebug` finalizan correctamente en la rama multimedia.
 
 ## Google Maps API key
 
