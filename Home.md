@@ -1,13 +1,14 @@
-# Especificaciones del Taller 2
+# Taller 2: permisos, localización y mapas en Android con Compose
 
-Esta Wiki reúne la especificación verificable del **Taller 2 - Permisos, localización y mapas en Android con Compose** de Computación móvil.
+Esta Wiki convierte la consigna del Campus Virtual en un plan verificable de desarrollo. La solución debe conservar el enfoque visto en clase: **Kotlin, Jetpack Compose, estado observable, Activity Result API, permisos en ejecución, Google Maps Compose, sensores y llamadas asíncronas a `Geocoder`**.
 
 ## Información general
 
+- **Curso:** Computación móvil, Pontificia Universidad Javeriana.
 - **Fecha límite:** viernes 16 de octubre de 2026 a las 11:59 p. m.
-- **Modalidad:** individual o grupo de dos estudiantes.
-- **Envíos:** se permiten varios, pero solo se conserva el último.
-- **Producto:** aplicación Android desarrollada con Kotlin y Jetpack Compose.
+- **Modalidad:** individual o en grupo de dos estudiantes.
+- **Envíos:** se permiten varios, pero el Campus conserva únicamente el último.
+- **Producto:** aplicación Android en Kotlin y Jetpack Compose.
 
 ## Alcance funcional
 
@@ -15,49 +16,47 @@ La aplicación comienza con una pantalla principal que contiene dos botones con 
 
 ### Pantalla multimedia
 
-- El primer botón abre una pantalla de foto y video.
-- Un selector cambia entre Foto y Video.
-- En modo Foto, el usuario puede tomar una fotografía o elegirla de la galería.
-- En modo Video, el usuario puede grabar un video o elegirlo de la galería.
-- Se solicita el permiso de cámara cuando corresponda.
-- El contenido obtenido se muestra centrado y con tamaño fijo, sin depender de las dimensiones originales.
+- Un selector cambia entre **Foto** y **Video**.
+- En modo Foto se puede tomar una fotografía o seleccionarla con Photo Picker.
+- En modo Video se puede grabar un video o seleccionarlo con Photo Picker.
+- Antes de abrir la cámara se maneja el permiso solicitado en la rúbrica.
+- La imagen o el video obtenido se presenta en el centro dentro de un contenedor de tamaño fijo.
 
 ### Pantalla de mapas
 
-- El segundo botón abre Google Maps.
-- La ubicación actual se representa con un marcador.
-- El mapa usa un estilo oscuro con baja luminosidad y uno claro con alta luminosidad.
-- Cada cambio de ubicación añade un punto a una `Polyline` que representa el recorrido.
-- Un campo de texto permite buscar una dirección con Geocoder; el resultado crea un marcador y centra la cámara.
-- Una pulsación prolongada crea un marcador en el punto pulsado. Su título es la dirección obtenida mediante geocoding reverso.
+- Presenta Google Maps con un marcador en la ubicación actual.
+- Usa estilo oscuro con baja luminosidad y estilo claro con alta luminosidad.
+- Cada cambio de ubicación agrega un punto a una `Polyline` que representa el recorrido.
+- Un cuadro de texto permite buscar una dirección con `Geocoder`, crear un marcador y mover la cámara.
+- Una pulsación prolongada crea un marcador cuyo título es la dirección obtenida mediante geocodificación inversa.
 
-## Rúbrica
+## Matriz de evaluación
 
-| Criterio | Evidencia esperada | Valor |
+| Criterio | Evidencia que debe verse funcionando | Valor |
 |---|---|---:|
-| Captura multimedia | Foto y video desde la cámara; permiso solicitado; contenido mostrado | 25 % |
-| Selección multimedia | Foto y video desde la galería; contenido mostrado | 25 % |
-| Ubicación actual | Mapa con marcador en la localización del usuario | 10 % |
-| Sensor de luz | Dos estilos del mapa que cambian con la luminosidad | 10 % |
-| Recorrido | `Polyline` actualizada al cambiar la ubicación | 10 % |
-| Geocoding | Texto convertido en coordenadas, marcador y cámara centrada | 10 % |
-| Geocoding reverso | LongClick convertido en dirección usada como título | 10 % |
+| Cámara | Tomar foto y grabar video, solicitar permiso y mostrar el resultado | 25 % |
+| Galería | Seleccionar foto y video y mostrar el resultado | 25 % |
+| Ubicación actual | Mapa con marcador en la localización del dispositivo | 10 % |
+| Sensor de luz | Cambio comprobable entre estilo claro y oscuro | 10 % |
+| Recorrido | `Polyline` que crece al recibir cambios de ubicación | 10 % |
+| Geocodificación | Texto a coordenadas, marcador y cámara centrada | 10 % |
+| Geocodificación inversa | `LongClick`, coordenadas a dirección y título del marcador | 10 % |
 | **Total** |  | **100 %** |
 
 ## Condiciones técnicas obligatorias
 
 - Kotlin y Jetpack Compose.
-- Single Activity.
-- `MainActivity.kt` sin composables.
-- Strings en `strings.xml`.
+- Arquitectura **Single Activity**.
+- `MainActivity.kt` sin declaraciones `@Composable`; solo inicia el tema y llama al composable raíz.
+- Textos visibles definidos en `strings.xml`.
 - Navigation 3 versión 1.1.6 o superior.
 - Ktor versión 3.5.2 o superior.
-- Tema claro y oscuro.
-- Composables reutilizables recomendados.
+- Tema claro y oscuro para la aplicación.
+- Composables reutilizables.
 
-Consulta también:
+## Páginas de la Wiki
 
-- [[Configuración técnica]]
-- [[Plan de implementación]]
-- [[Entregables y verificación]]
-
+- [[Guía según las clases]]: decisiones tomadas a partir de las sesiones de permisos, cámara/galería y mapas.
+- [[Configuración técnica]]: dependencias, permisos, recursos y estructura base.
+- [[Plan de implementación]]: secuencia detallada, criterios de aceptación y cronograma.
+- [[Entregables y verificación]]: pruebas finales, APK, código comprimido y video.
