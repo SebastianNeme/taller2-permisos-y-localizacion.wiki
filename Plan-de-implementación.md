@@ -206,7 +206,22 @@ El `MapViewModel` transforma cada `Location` en `LatLng`. La pantalla solo obser
 5. Renderizar `Polyline(points = routePoints, ...)` dentro de `GoogleMap`.
 6. Conservar el marcador actual separado de los marcadores de búsqueda.
 
-Para probar en emulador, cargar una ruta GPX o enviar varias ubicaciones; en dispositivo, caminar una distancia corta al aire libre.
+### Prueba de recorrido en el emulador
+
+La ruta puede probarse completamente desde Android Emulator mientras la aplicación está abierta:
+
+1. Ejecutar la aplicación en un AVD que incluya Google Play Services.
+2. Conceder conjuntamente `ACCESS_FINE_LOCATION` y `ACCESS_COARSE_LOCATION`.
+3. Abrir **Extended controls** con el botón de tres puntos del emulador.
+4. Entrar en **Location > Routes**.
+5. Crear una ruta con un punto inicial, un destino y, si se necesita, paradas intermedias. También se puede usar **Load GPX/KML** para cargar una ruta preparada.
+6. Guardar la ruta, elegir una velocidad de reproducción y pulsar **Play route**.
+7. Mantener visible la pantalla del mapa y comprobar que cada posición simulada llegue al `LocationCallback`.
+8. Confirmar que el marcador actual se mueva y que `routePoints` agregue un nuevo `LatLng`.
+9. Verificar visualmente que la `Polyline` crezca siguiendo el recorrido y no se reinicie durante las recomposiciones.
+10. Detener la simulación con **Stop route** al finalizar.
+
+Para una prueba corta también se pueden enviar puntos individuales desde **Location > Single points**, pero la opción **Routes** es la adecuada para demostrar actualizaciones continuas. Android Emulator permite repetir la reproducción y modificar su velocidad. Véase la [documentación oficial de Extended controls](https://developer.android.com/studio/run/emulator-extended-controls#location).
 
 **Criterio de aceptación:** la línea aumenta mientras cambia la ubicación y no desaparece al recomponer la pantalla. Cubre el 10 % de recorrido.
 
