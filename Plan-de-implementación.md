@@ -160,10 +160,11 @@ Photo Picker evita pedir un permiso general de almacenamiento en dispositivos co
 
 ### 4.1 Permisos
 
-1. Declarar `ACCESS_COARSE_LOCATION` y `ACCESS_FINE_LOCATION`.
-2. Solicitar ambos al entrar a la función que necesita ubicación.
-3. Aceptar ubicación aproximada si es lo único concedido y explicarlo en la interfaz.
-4. No iniciar actualizaciones mientras no exista permiso.
+1. Declarar `ACCESS_FINE_LOCATION` y `ACCESS_COARSE_LOCATION` en el manifiesto.
+2. Solicitar siempre ambos permisos de forma conjunta mediante una única operación de permisos múltiples.
+3. No implementar una solicitud independiente que pida solamente localización fina o solamente localización gruesa.
+4. Si Android o el usuario concede únicamente ubicación aproximada, registrar ese resultado y explicarlo en la interfaz; esto no cambia que la solicitud original contiene ambos permisos.
+5. No iniciar actualizaciones mientras no exista al menos un permiso de localización concedido.
 
 ### 4.2 Repositorio de ubicación
 

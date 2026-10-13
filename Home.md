@@ -54,6 +54,7 @@ La aplicación comienza con una pantalla principal que contiene dos botones con 
 - Ktor versión 3.5.2 o superior.
 - Tema claro y oscuro para la aplicación.
 - Composables reutilizables.
+- La localización solicita siempre y de forma conjunta los permisos `ACCESS_FINE_LOCATION` y `ACCESS_COARSE_LOCATION`.
 
 ## Páginas de la Wiki
 

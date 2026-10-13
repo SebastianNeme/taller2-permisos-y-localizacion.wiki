@@ -8,7 +8,7 @@ Esta página resume las decisiones del plan que provienen de las sesiones del cu
 - Desde Android 6, los permisos sensibles se solicitan durante la ejecución y pueden revocarse después.
 - El flujo debe distinguir permiso concedido, explicación al usuario y solicitud del permiso.
 - La clase presenta Accompanist Permissions como integración con Compose, usando estado observable desde la interfaz.
-- Para este taller se aplica el flujo a cámara y localización.
+- Para este taller se aplica el flujo a cámara y localización. Al solicitar localización se piden siempre, de forma conjunta, `ACCESS_FINE_LOCATION` y `ACCESS_COARSE_LOCATION`.
 
 Aplicación en el proyecto: pedir el permiso cuando el usuario inicia la acción que lo necesita, manejar el rechazo y no ejecutar el recurso antes de recibir autorización.
 

@@ -45,6 +45,7 @@ play-services-location = { module = "com.google.android.gms:play-services-locati
 Consideraciones:
 
 - La cámara y la ubicación requieren permisos durante la ejecución.
+- Para la ubicación se solicitan siempre y en una misma operación `ACCESS_FINE_LOCATION` y `ACCESS_COARSE_LOCATION`; no se implementa un flujo que pida únicamente uno de los dos.
 - El Photo Picker permite seleccionar fotos y videos sin pedir acceso general a la biblioteca en Android moderno.
 - Geocoder no requiere un permiso propio. La ubicación actual sí requiere permiso de localización.
 - Deben contemplarse estados de permiso concedido, rechazado y rechazado permanentemente.
